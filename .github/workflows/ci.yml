@@ -1,0 +1,49 @@
+name: CS329A Study Guide CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run all module and root unit tests
+        run: |
+          python3 -m unittest discover -s tests -v
+          for dir in [0-1][0-9]-*/tests; do
+            echo "=== Testing $dir ==="
+            python3 -m unittest discover -s "$dir" -v
+          done
+
+      - name: Execute all module example scripts
+        run: |
+          for script in [0-1][0-9]-*/examples/*.py; do
+            echo "=== Running $script ==="
+            python3 "$script"
+          done
+
+      - name: Validate Jupyter notebooks execute cleanly offline
+        run: |
+          python3 - << 'EOF'
+          import json, glob, os
+          from pathlib import Path
+          os.chdir("notebooks")
+          for nb_path in sorted(glob.glob("*.ipynb")):
+              nb = json.loads(Path(nb_path).read_text(encoding="utf-8"))
+              ns = {}
+              for cell in nb["cells"]:
+                  if cell["cell_type"] == "code":
+                      exec("".join(cell["source"]), ns)
+              print(f"Notebook OK: {nb_path}")
+          EOF
