@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs329a-agentic-ai-study-guide"
+version = "0.2.0"
+description = "Independent graduate study guide and runnable laboratory for Self-Improving AI Agents (inspired by Stanford CS329A, Autumn 2025)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "pandas>=2.1.0",
+    "pydantic>=2.6.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "jupyter>=1.0.0",
+    "nbformat>=5.10.0",
+    "nbconvert>=7.16.0",
+    "ipykernel>=6.29.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "implementations"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]

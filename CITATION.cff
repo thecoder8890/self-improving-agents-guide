@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Stanford CS329A Self-Improving AI Agents: Independent Study Guide & Engineering Laboratory"
+message: "If you use this independent study guide, code implementations, or benchmarks in your work, please cite it using the metadata below."
+type: software
+authors:
+  - name: "CS329A Independent Study Guide Contributors"
+version: "0.2.0"
+date-released: "2026-12-20"
+license: MIT
+keywords:
+  - agentic-ai
+  - self-improving-agents
+  - test-time-compute
+  - reinforcement-learning
+  - large-language-models
+  - verification
+  - grpo
+  - dapo
+  - stanford-cs329a
+abstract: >-
+  An independent, text-first graduate study guide, mathematical reference,
+  research paper reading companion, and runnable Python laboratory inspired by
+  the publicly available Autumn 2025 syllabus of Stanford University CS329A
+  (Self-Improving AI Agents).
+references:
+  - type: website
+    title: "Stanford CS329A: Self-Improving AI Agents (Autumn 2025)"
+    url: "https://cs329a.stanford.edu/"
