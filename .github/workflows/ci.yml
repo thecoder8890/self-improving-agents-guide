@@ -33,17 +33,19 @@ jobs:
             python3 "$script"
           done
 
-      - name: Validate Jupyter notebooks execute cleanly offline
+      - name: Validate all 20 Jupyter notebooks execute cleanly offline
         run: |
           python3 - << 'EOF'
-          import json, glob, os
+          import json, os
           from pathlib import Path
-          os.chdir("notebooks")
-          for nb_path in sorted(glob.glob("*.ipynb")):
-              nb = json.loads(Path(nb_path).read_text(encoding="utf-8"))
+          root = Path(".").resolve()
+          notebooks = sorted(list(root.glob("notebooks/*.ipynb")) + list(root.glob("[0-1][0-9]-*/notebooks/*.ipynb")))
+          for nb_path in notebooks:
+              os.chdir(nb_path.parent)
+              nb = json.loads(nb_path.read_text(encoding="utf-8"))
               ns = {}
               for cell in nb["cells"]:
                   if cell["cell_type"] == "code":
                       exec("".join(cell["source"]), ns)
-              print(f"Notebook OK: {nb_path}")
+              print(f"Notebook OK: {nb_path.relative_to(root)}")
           EOF
