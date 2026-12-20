@@ -1,6 +1,6 @@
 # Stanford CS329A — Self-Improving AI Agents: Independent Study Guide & Engineering Laboratory
 
-**License:** [MIT](LICENSE) | **Python:** `3.10+` | **Status:** [Phase 2 Complete — Core Design & Scaffolding](PROGRESS.md)
+**License:** [MIT](LICENSE) | **Python:** `3.10+` | **Status:** [All 7 Phases Complete — 51/51 Tests Passing](PROGRESS.md)
 
 > **Independent Resource Disclaimer:** This repository is an independent educational resource inspired by publicly available materials and research associated with Stanford CS329A. It is not affiliated with, endorsed by, or an official publication of Stanford University or the course instructors. Original course materials and research publications remain the property of their respective copyright holders. See [DISCLAIMER.md](DISCLAIMER.md) for full details.
 
@@ -17,9 +17,10 @@
 - [Study Schedules](#study-schedules)
 - [Research Paper Index](#research-paper-index)
 - [Practical Implementation Index](#practical-implementation-index)
+- [Assessments, Practice & Interview Prep](#assessments-practice--interview-prep)
 - [Research Project Index](#research-project-index)
-- [Local Environment Setup](#local-environment-setup)
-- [Running Jupyter Notebooks & Tests](#running-jupyter-notebooks--tests)
+- [Local Environment Setup & Running Tests](#local-environment-setup--running-tests)
+- [Automated CI, Quality & Security Workflows](#automated-ci-quality--security-workflows)
 - [Contributing & Licensing](#contributing--licensing)
 - [References](#references)
 
@@ -55,19 +56,19 @@ See [COURSE_COVERAGE.md](COURSE_COVERAGE.md) for the full 20-lecture mapping, Yo
 
 By completing this repository, you will be able to:
 
-1. **Design Inference-Time Scaling Systems:** Compute unbiased `pass@k` curves, implement Best-of-N, self-consistency, and adaptive tree search (LATS, AB-MCTS), and allocate test-time compute optimally against model size.
+1. **Design Inference-Time Scaling Systems:** Compute unbiased `pass@k` curves, implement Best-of-N, self-consistency, and adaptive tree search (LATS, ADaPT, AB-MCTS), and allocate test-time compute optimally against model size.
 2. **Engineer Robust Verifiers:** Distinguish Outcome Reward Models (ORMs) from Process Reward Models (PRMs), ensemble weak verifiers (Weaver), and generate step-level annotations automatically (Math-Shepherd).
-3. **Ground Agents in Feedback:** Build ReAct tool-using agents, sandboxed execution verifiers (RLEF), and Constitutional AI critique-revision loops.
-4. **Master Train-Time RL for Reasoning:** Derive and simulate STaR bootstrapping, PPO, critic-free GRPO (DeepSeekMath), and DAPO (Clip-Higher, dynamic sampling, token-level loss).
-5. **Build Open-Ended Self-Improving Loops:** Architect evolutionary agent search (ADAS) and evaluator-guided code evolution pipelines (AI Scientist, AlphaEvolve).
-6. **Scale Memory & Long-Horizon Evaluation:** Implement virtual-context memory agents (MemGPT), understand KV-cache self-study (Cartridges) and RAG KV fusion (CacheBlend), and evaluate agents using METR time-horizon, GDPval, and DeepScholar-Bench methodologies.
-7. **Ship Production Agentic Systems:** Translate academic paradigms into secure, observable, event-driven enterprise architectures (FastAPI, Spring Boot, Kafka, MCP, Docker/Kubernetes).
+3. **Ground Agents in Feedback:** Build ReAct tool-using agents, sandboxed execution verifiers (RLEF with environment-token loss masking), and Constitutional AI critique-revision loops.
+4. **Master Train-Time RL for Reasoning:** Derive and simulate STaR bootstrapping, PPO, critic-free GRPO (DeepSeekMath), and DAPO (Clip-Higher, Dynamic Sampling, Token-Level Loss, Overlong Reward Shaping).
+5. **Build Open-Ended Self-Improving Loops:** Architect evolutionary agent search (ADAS / MAP-Elites) and evaluator-guided code evolution pipelines (The AI Scientist, AlphaEvolve).
+6. **Scale Memory & Long-Horizon Evaluation:** Implement virtual-context memory agents (MemGPT), understand KV-cache self-study (Cartridges) and RAG KV fusion (CacheBlend), and evaluate agents using METR time-horizon ($H_{50}/H_{80}$), `pass^k`, CPST, GDPval, and DeepScholar-Bench methodologies.
+7. **Ship Production Agentic Systems:** Translate academic paradigms into secure, observable, event-driven enterprise architectures (FastAPI, Java Spring Boot, Kafka, MCP, Redis, OpenTelemetry, HITL gates).
 
 ---
 
 ## Prerequisites
 
-Learners should have familiarity with Python 3.10+, foundational machine learning, and basic probability/optimization (equivalent to Stanford CS224N or CS229S). Self-contained refresher guides are provided in [`00-prerequisites/`](00-prerequisites/):
+Learners should have familiarity with Python 3.10+, foundational machine learning, and basic probability/optimization (equivalent to Stanford CS224N or CS229S). Self-contained refresher guides are provided in [`00-prerequisites/`](00-prerequisites/README.md):
 
 - `python-for-ai.md` — Modern Python typing, dataclasses, async orchestration, structured logging
 - `transformer-foundations.md` — Scaled dot-product attention, KV caching, autoregressive decoding
@@ -96,25 +97,27 @@ flowchart LR
 
 ## Complete Module Navigation
 
+Every module (`01`–`16`) contains 14 standardized Markdown guides (`README.md`, `01-conceptual-foundations.md` through `12-summary-and-cheatsheet.md`, `references.md`), a runnable offline Python lab (`examples/`), and deterministic unit tests (`tests/`).
+
 | # | Module Directory | Official Lecture Alignment | Category |
 |---|---|---|---|
-| 00 | [`00-prerequisites/`](00-prerequisites/) | Foundational Prep | *Independent Supplement* |
-| 01 | [`01-agentic-ai-foundations/`](01-agentic-ai-foundations/) | Lecture 1: Course Overview | Official CS329A |
-| 02 | [`02-test-time-compute-scaling/`](02-test-time-compute-scaling/) | Lecture 2: Test-Time Compute Scaling | Official CS329A |
-| 03 | [`03-verification-and-reward-models/`](03-verification-and-reward-models/) | Lecture 3: Robust Verification | Official CS329A |
-| 04 | [`04-tool-use-react-and-rlef/`](04-tool-use-react-and-rlef/) | Lecture 4: Learning from Feedback (Tools/Code) | Official CS329A |
-| 05 | [`05-constitutional-ai-and-rlaif/`](05-constitutional-ai-and-rlaif/) | Lecture 4: Constitutional AI & RLAIF | Official CS329A |
-| 06 | [`06-multi-step-reasoning-and-planning/`](06-multi-step-reasoning-and-planning/) | Lecture 5: Multi-Step Reasoning / Planning | Official CS329A |
-| 07 | [`07-self-training-and-star/`](07-self-training-and-star/) | Lecture 6: Self-Training & STaR | Official CS329A |
-| 08 | [`08-train-time-rl-scaling-grpo-dapo/`](08-train-time-rl-scaling-grpo-dapo/) | Lecture 6: Scaling RL (GRPO & DAPO) | Official CS329A |
-| 09 | [`09-open-ended-evolution-and-adas/`](09-open-ended-evolution-and-adas/) | Lecture 7: Open-Ended Evolution & ADAS | Official CS329A |
-| 10 | [`10-ai-scientist-and-alphaevolve/`](10-ai-scientist-and-alphaevolve/) | Lecture 7: AI Scientist & AlphaEvolve | Official CS329A |
-| 11 | [`11-search-and-deep-research-agents/`](11-search-and-deep-research-agents/) | Lecture 8: Search & Deep Research Agents | Official CS329A |
-| 12 | [`12-software-engineering-agents/`](12-software-engineering-agents/) | Lecture 13: Agentic Frameworks for SWE | Official CS329A |
-| 13 | [`13-agent-memory-and-context/`](13-agent-memory-and-context/) | Lecture 14: Augmenting Agents with Memory | Official CS329A |
-| 14 | [`14-agent-evaluation-and-long-horizon/`](14-agent-evaluation-and-long-horizon/) | Lecture 17: Agentic Evaluations & Long-Horizon | Official CS329A |
-| 15 | [`15-frontier-reasoning-and-autonomy/`](15-frontier-reasoning-and-autonomy/) | Lectures 9, 15, 16, 18, 19, 20 (Guests & Future) | Official CS329A |
-| 16 | [`16-production-engineering-supplement/`](16-production-engineering-supplement/) | Enterprise Systems, MCP, Kafka, Spring Boot, K8s | *Independent Supplement* |
+| 00 | [`00-prerequisites/`](00-prerequisites/README.md) | Foundational Prep | *Independent Supplement* |
+| 01 | [`01-agentic-ai-foundations/`](01-agentic-ai-foundations/README.md) | Lecture 1: Course Overview | Official CS329A |
+| 02 | [`02-test-time-compute-scaling/`](02-test-time-compute-scaling/README.md) | Lecture 2: Test-Time Compute Scaling | Official CS329A |
+| 03 | [`03-verification-and-reward-models/`](03-verification-and-reward-models/README.md) | Lecture 3: Robust Verification | Official CS329A |
+| 04 | [`04-tool-use-react-and-rlef/`](04-tool-use-react-and-rlef/README.md) | Lecture 4: Learning from Feedback (Tools/Code) | Official CS329A |
+| 05 | [`05-constitutional-ai-and-rlaif/`](05-constitutional-ai-and-rlaif/README.md) | Lecture 4: Constitutional AI & RLAIF | Official CS329A |
+| 06 | [`06-multi-step-reasoning-and-planning/`](06-multi-step-reasoning-and-planning/README.md) | Lecture 5: Multi-Step Reasoning / Planning | Official CS329A |
+| 07 | [`07-self-training-and-star/`](07-self-training-and-star/README.md) | Lecture 6: Self-Training & STaR | Official CS329A |
+| 08 | [`08-train-time-rl-scaling-grpo-dapo/`](08-train-time-rl-scaling-grpo-dapo/README.md) | Lecture 6: Scaling RL (GRPO & DAPO) | Official CS329A |
+| 09 | [`09-open-ended-evolution-and-adas/`](09-open-ended-evolution-and-adas/README.md) | Lecture 7: Open-Ended Evolution & ADAS | Official CS329A |
+| 10 | [`10-ai-scientist-and-alphaevolve/`](10-ai-scientist-and-alphaevolve/README.md) | Lecture 7: AI Scientist & AlphaEvolve | Official CS329A |
+| 11 | [`11-search-and-deep-research-agents/`](11-search-and-deep-research-agents/README.md) | Lecture 8: Search & Deep Research Agents | Official CS329A |
+| 12 | [`12-software-engineering-agents/`](12-software-engineering-agents/README.md) | Lecture 13: Agentic Frameworks for SWE | Official CS329A |
+| 13 | [`13-agent-memory-and-context/`](13-agent-memory-and-context/README.md) | Lecture 14: Augmenting Agents with Memory | Official CS329A |
+| 14 | [`14-agent-evaluation-and-long-horizon/`](14-agent-evaluation-and-long-horizon/README.md) | Lecture 17: Agentic Evaluations & Long-Horizon | Official CS329A |
+| 15 | [`15-frontier-reasoning-and-autonomy/`](15-frontier-reasoning-and-autonomy/README.md) | Lectures 9, 15, 16, 18, 19, 20 (Guests & Future) | Official CS329A |
+| 16 | [`16-production-engineering-supplement/`](16-production-engineering-supplement/README.md) | Enterprise Systems, MCP, Kafka, Spring Boot, K8s | *Independent Supplement* |
 
 ---
 
@@ -133,68 +136,84 @@ Choose a track in [ROADMAP.md](ROADMAP.md):
 
 ## Research Paper Index
 
-All **34 official assigned readings** from Autumn 2025 are verified and cataloged in [REFERENCES.md](REFERENCES.md) and analyzed in [`research-papers/`](research-papers/):
+All **34 official assigned readings** from Autumn 2025 are verified and cataloged in [REFERENCES.md](REFERENCES.md) and analyzed in [`research-papers/`](research-papers/reading-list.md):
 
-- `research-papers/reading-list.md` — Annotated syllabus-ordered reading guide
-- `research-papers/paper-comparison-matrix.md` — 8 structured side-by-side comparison matrices (ReAct vs. Reflexion, RLHF vs. RLAIF, PPO vs. GRPO, GRPO vs. DAPO, PRM vs. ORM, Test-Time vs. Train-Time Scaling, Self-Training vs. RL, AI Scientist vs. AlphaEvolve)
-- `research-papers/research-notes/` — Dedicated 22-section reading notes for verified CS329A papers
+- [`research-papers/reading-list.md`](research-papers/reading-list.md) — Verified 34-paper syllabus-ordered reading list
+- [`research-papers/paper-comparison-matrix.md`](research-papers/paper-comparison-matrix.md) — 8 side-by-side comparison matrices (Test-Time Scaling, Verifiers, Feedback/CAI, Planning, RL Scaling, Open-Ended Evolution, Memory Systems, Long-Horizon Benchmarks)
+- `research-papers/research-notes/` — Dedicated structured reading notes across core CS329A paper clusters
 
 ---
 
 ## Practical Implementation Index
 
-All reference implementations in [`implementations/`](implementations/) run completely offline using deterministic mock LLM providers (with pluggable adapters for real APIs):
+All 7 reference packages in `implementations/` and 4 executable notebooks in `notebooks/` run **100% offline** using deterministic mock LLM providers:
 
 | Package | Path | Focus |
 |---|---|---|
-| Basic Agent | `implementations/basic-agent/` | Minimal observe-think-act loop, config, logging, retries |
-| ReAct Agent | `implementations/react-agent/` | Tool registry, ReAct parser, sandboxed Python/math execution |
-| Verifier Agent | `implementations/verifier-agent/` | Best-of-N, ORM/PRM scoring, weak-verifier ensemble |
-| Self-Improving Agent | `implementations/self-improving-agent/` | Iterative reflection + evolutionary code/prompt optimization |
-| Memory Agent | `implementations/memory-agent/` | Working/episodic/semantic memory + virtual context paging |
-| Multi-Agent System | `implementations/multi-agent-system/` | Planner-Executor-Critic orchestration with message bus |
-| Evaluation Framework | `implementations/evaluation-framework/` | `pass@k`, cost-per-solved-task, latency & horizon evaluator |
+| Basic Agent | [`implementations/basic-agent/`](implementations/basic-agent/README.md) | Minimal observe-think-act loop, `ModelBackend` protocol, step caps |
+| ReAct Agent | [`implementations/react-agent/`](implementations/react-agent/README.md) | Structured ReAct loop, tool registry, multi-turn error recovery |
+| Verifier Agent | [`implementations/verifier-agent/`](implementations/verifier-agent/README.md) | Unbiased `pass@k`, Majority Vote, Best-of-N PRM, Weaver ensembling |
+| Self-Improving Agent | [`implementations/self-improving-agent/`](implementations/self-improving-agent/README.md) | GRPO group advantages, DAPO Dynamic Sampling & Clip-Higher |
+| Memory Agent | [`implementations/memory-agent/`](implementations/memory-agent/README.md) | MemGPT working/FIFO/recall paging + episodic/semantic/procedural store |
+| Multi-Agent System | [`implementations/multi-agent-system/`](implementations/multi-agent-system/README.md) | Role-separated Planner-Worker-Critic orchestration with revision rounds |
+| Evaluation Framework | [`implementations/evaluation-framework/`](implementations/evaluation-framework/README.md) | `pass@1`, `pass^k`, Cost Per Solved Task (CPST), and P95 latency harness |
+
+---
+
+## Assessments, Practice & Interview Prep
+
+- **Independent Homeworks (`HW1`–`HW3`):** [`assignments/README.md`](assignments/README.md) with separated reference solutions in `assignments/solutions/`.
+- **Practice Questions:** Dedicated `10-practice-questions.md` in every module with separated worked solutions in [`practice-questions/README.md`](practice-questions/README.md).
+- **Interview Preparation:** [`interview-preparation/README.md`](interview-preparation/README.md) covering ML/RL theory, 5 agentic system design case studies, and timed coding/debugging drills.
 
 ---
 
 ## Research Project Index
 
-Ten independently designed graduate research project proposals—including FinTech, payments fraud detection, and KYC document verification tracks—live in [`research-projects/`](research-projects/), each with literature review, architecture diagram, baselines, metrics, estimated compute cost, and a 4-week execution plan.
+Ten independently designed graduate research project proposals—including **3 industry-grounded proposals in FinTech, Payments Reconciliation, Fraud Detection, and Multimodal KYC Verification**—live in [`research-projects/README.md`](research-projects/README.md).
 
 ---
 
-## Local Environment Setup
+## Local Environment Setup & Running Tests
+
+All 51 unit tests and 16 module labs run with **Python 3.10+ standard library only** (zero paid API keys required):
 
 ```bash
 git clone <your-repo-url>
 cd Self-improving-agent
+
+# Run root implementation tests (7 tests)
+python3 -m unittest discover -s tests -v
+
+# Run all 16 module test suites (44 tests)
+for dir in [0-1][0-9]-*/tests; do
+  python3 -m unittest discover -s "$dir" -v
+done
+```
+
+Optional virtual environment for Jupyter notebooks and linting:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-Verify installation:
-
-```bash
-ruff check .
-pytest -q
+jupyter lab notebooks/
 ```
 
 ---
 
-## Running Jupyter Notebooks & Tests
+## Automated CI, Quality & Security Workflows
 
-All experiments in [`notebooks/`](notebooks/) use fixed random seeds and synthetic/openly licensed data so they execute cleanly without paid API keys:
+This repository includes automated GitHub Actions workflows and dependency maintenance under `.github/`:
 
-```bash
-jupyter lab notebooks/
-```
-
-To execute all notebooks headlessly (as in CI):
-
-```bash
-jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
-```
+| Workflow | File | Purpose |
+|---|---|---|
+| **Core CI** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Runs all 51 unit tests, executes all 16 module labs, and verifies all 4 Jupyter notebooks offline |
+| **Link Check** | [`.github/workflows/link-check.yml`](.github/workflows/link-check.yml) | Validates Markdown links via `lychee` on pushes, PRs, and weekly Mondays (08:00 UTC) |
+| **Python Lint** | [`.github/workflows/lint.yml`](.github/workflows/lint.yml) | Runs Ruff linting across `implementations/`, `tests/`, and module code |
+| **Docs Quality** | [`.github/workflows/docs-check.yml`](.github/workflows/docs-check.yml) | Checks LaTeX delimiters, Mermaid/code fences, relative links, and `DISCLAIMER.md` |
+| **Secret Scan** | [`.github/workflows/secret-scan.yml`](.github/workflows/secret-scan.yml) | Scans commits and PRs with Gitleaks to prevent accidental API key leaks |
+| **Dependabot** | [`.github/dependabot.yml`](.github/dependabot.yml) | Weekly automated dependency updates for GitHub Actions and Python packages |
 
 ---
 
