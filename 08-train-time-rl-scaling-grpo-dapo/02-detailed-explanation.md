@@ -1,0 +1,11 @@
+# 02 — Detailed Theoretical Explanation
+
+## 1. DeepSeekMath & GRPO (Shao et al., 2024) [18]
+- **Pre-training Insight:** DeepSeekMath-Base 7B (initialized from DeepSeek-Coder-Base-v1.5 7B and trained on 500B tokens) demonstrated that **code training prior to math training** strictly improves mathematical reasoning both with and without tool use, surpassing Minerva 540B ($77\times$ larger) on MATH [18].
+- **GRPO Innovation:** Replaces the learned critic $V_\psi$ with the empirical mean and standard deviation across $G$ rollouts sampled for the same prompt $q$, cutting RL memory overhead dramatically while applying explicit negative gradients to below-average rollouts (unlike STaR).
+
+## 2. DAPO's Four Key Techniques (Yu et al., 2025) [19]
+1. **Clip-Higher ($\epsilon_{\text{low}}, \epsilon_{\text{high}}$):** In standard PPO/GRPO with symmetric $\epsilon = 0.2$, a high-probability exploitation token ($\pi_{\text{old}} = 0.90$) can rise to $1.08$, whereas a low-probability exploration token ($\pi_{\text{old}} = 0.01$) is capped at $0.012$! This asymmetry causes rapid **entropy collapse**. Decoupling the clip bounds (e.g., $\epsilon_{\text{low}} = 0.2, \epsilon_{\text{high}} = 0.28$) gives rare exploratory tokens room to grow while keeping $\epsilon_{\text{low}}$ tight so tokens do not collapse to zero [19].
+2. **Dynamic Sampling:** Whenever all $G$ rollouts for a prompt are correct (`all 1s`) or all wrong (`all 0s`), every group-relative advantage $\hat{A}_i = 0$—producing zero gradient and shrinking effective batch size. DAPO dynamically over-samples and filters out prompts unless $0 < |\{o_i \text{ correct}\}| < G$ [19].
+3. **Token-Level Policy Gradient Loss:** Vanilla GRPO averages loss *per response* first, then across responses—giving each token in a 2,000-token reasoning chain $10\times$ less weight than a token in a 200-token chain, which lets long gibberish/repetitive chains escape penalty. DAPO normalizes by total tokens $\sum_{i=1}^G |o_i|$ across the group [19].
+4. **Overlong Reward Shaping:** Hard-penalizing truncated responses injects noisy gradients into valid reasoning that simply hit `max_tokens`; DAPO applies soft length-aware penalty shaping near the cutoff [19].
